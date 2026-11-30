@@ -1,6 +1,6 @@
 ---
 name: afk-loop
-description: How the team runs AFK agents — which work to hand to Copilot versus Claude Code, what makes a complete agent brief, how to review the pull request that comes back, and what to do when a run goes wrong.
+description: How the team runs AFK agents — which work to hand to Copilot versus Claude Code, what makes a complete agent brief, dispatching to Copilot or a Claude Code subagent, how to review the pull request that comes back, and what to do when a run goes wrong.
 ---
 
 # The AFK loop
@@ -87,6 +87,11 @@ To dispatch:
    assign it again.
 
 Copilot then works in the draft, pushing commits and ticking off its own task list as it goes.
+
+## Dispatching to a Claude Code subagent
+
+Handing work from a Claude Code session to a background subagent follows
+[`SUBAGENT.md`](SUBAGENT.md).
 
 ## Reviewing an agent's pull request
 
