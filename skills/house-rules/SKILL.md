@@ -7,6 +7,9 @@ description: The clhbid house rules. Use when writing, testing or reviewing code
 
 Write the code, and everything that describes it, with the `writing-lean` skill.
 
+- **Make it work, make it right, make it fast.** Start new work, infrastructure and tooling
+  especially, as a prototype that proves the idea. Add tests, hardening and optimisation once they
+  add value, or once we need confirmation it works as intended.
 - **Test our code, not the dependency.** Test the behaviour our code adds, and take the package as
   given: import its values rather than copying its tables, and leave its behaviour to its own tests.
 - **Single source of truth.** Take each value from where it is defined: the Tailwind scale
