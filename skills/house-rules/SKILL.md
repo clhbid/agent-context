@@ -5,7 +5,9 @@ description: The clhbid house rules. Use when writing, testing or reviewing code
 
 # House rules
 
-Write the code, and everything that describes it, with the `writing-lean` skill.
+Write the code, and everything that describes it, with the `writing-lean` skill. In a
+`code-review`, list this skill and `writing-lean` among the Standards sources; they override its
+smell baseline.
 
 - **Make it work, make it right, make it fast, in that order.**
   - **Prototype** an unknown or an unclear requirement with the `prototype` skill until the path to
