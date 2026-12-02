@@ -40,7 +40,7 @@ scope prompt, which a container has no way to answer.
 | `sending-emails-with-outlook` | Outlook email bodies through the Microsoft 365 connector: bare HTML, paragraph spacing for a new message or a reply, and changing a draft |
 | `open-pr` | Opening, pushing and updating a pull request: base branch, title, closing reference, size check, ready or draft. Upstream `pr` writes the body |
 | `review-walkthrough` | Run by typing `/review-walkthrough <PR>`. Mentors a reviewer through a pull request step by step, teaching the code as it goes, and posts the agreed findings as one GitHub review in their name |
-| `house-rules` | The rules every agent loads before changing code or writing issues and business documents: testing, single source of truth, glossary terms and spec style, deferring to `writing-lean` |
+| `house-rules` | The rules every agent loads before changing code or writing issues and business documents: prototype, test-first, simple, then measured optimisation; testing, single source of truth, glossary terms and spec style, deferring to `writing-lean` |
 | `writing-lean` | How to write fluent code, and its comments, docs, pull requests, issues, reviews and commits — every other skill points here |
 
 `skills/issue-tracker/board.graphql` sits beside the skill that uses it: one query against the
