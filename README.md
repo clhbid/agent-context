@@ -50,6 +50,13 @@ scope prompt, which a container has no way to answer.
 | `house-rules` | The rules every agent loads before changing code or writing issues and business documents: prototype, test-first, simple, then measured optimisation; testing, single source of truth, glossary terms and spec style, deferring to `writing-lean` |
 | `writing-lean` | How to write fluent code, and its comments, docs, pull requests, issues, reviews and commits — every other skill points here |
 
+The installer adds these third-party skill packages alongside them:
+
+| Package | What it covers |
+| --- | --- |
+| [`mattpocock/skills`](https://github.com/mattpocock/skills) | Matt Pocock's engineering skills, such as `tdd`, `triage`, `to-spec` and `wayfinder` |
+| [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) | One skill, `impeccable`: designing, critiquing, auditing and polishing a frontend interface |
+
 `skills/issue-tracker/board.graphql` sits beside the skill that uses it: one query against the
 delivery board, filtered per use with `--jq`. `snapshot.graphql` beside it reads every item's
 `Cycle`, archived items included, for a cycle configuration write. The recipes resolve both from

@@ -10,7 +10,7 @@ AGENT="${1:-claude-code}"
 
 # --agent avoids an agent-selection prompt that ignores --yes and crashes on
 # non-TTY stdin (such as the devcontainer's postCreateCommand).
-for package in clhbid/agent-context mattpocock/skills; do
+for package in clhbid/agent-context mattpocock/skills pbakaus/impeccable; do
   echo "Installing $package for $AGENT..."
   npx -y skills add "$package" --global --yes --agent "$AGENT"
 done
