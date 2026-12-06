@@ -9,13 +9,17 @@ something and every repo picks it up.
 ## Install
 
 ```bash
-npx -y skills add clhbid/agent-context --global --yes
-npx -y skills add mattpocock/skills --global --yes
+./scripts/install-agent-skills.sh [agent]   # default claude-code; '*' for every agent
 ```
 
+**[`scripts/install-agent-skills.sh`](scripts/install-agent-skills.sh) holds the one package
+list.** Every other clhbid repo's `scripts/install-agent-skills.sh` fetches this one from `main` and
+runs it, so a package added here reaches every repo on its next install, with no change there.
+
+The script runs `npx -y skills add <package> --global --yes --agent <agent>` for each package.
 `--global` puts the skills in the user directory so they survive across repos in a container;
-`--yes` is required in a non-interactive `postCreateCommand`. The repo is public, so neither line
-needs a token.
+`--yes` is required in a non-interactive `postCreateCommand`. The repo is public, so nothing needs a
+token.
 
 Later:
 
