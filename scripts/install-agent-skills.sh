@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Installs the shared agent skills globally (user-level). Every other clhbid repo's
-# install-agent-skills.sh fetches and runs this one from main, so this package list reaches them all.
+# Installs the shared agent skills globally (user-level). Consumer repos' install-agent-skills.sh
+# fetches and runs this one from main, so this package list reaches them all.
 #
 # Usage: ./scripts/install-agent-skills.sh [agent]
 #   agent  which agent to install to (default: claude-code; '*' installs to all)

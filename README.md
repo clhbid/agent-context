@@ -13,8 +13,8 @@ something and every repo picks it up.
 ```
 
 **[`scripts/install-agent-skills.sh`](scripts/install-agent-skills.sh) holds the one package
-list.** Every other clhbid repo's `scripts/install-agent-skills.sh` fetches this one from `main` and
-runs it, so a package added here reaches every repo on its next install, with no change there.
+list.** A consumer repo's own `scripts/install-agent-skills.sh` fetches this one from `main` and
+runs it, so a package added here reaches that repo on its next install, with no change there.
 
 The script runs `npx -y skills add <package> --global --yes --agent <agent>` for each package.
 `--global` puts the skills in the user directory so they survive across repos in a container;
@@ -27,6 +27,9 @@ Later:
 npx skills update --global --yes   # pull the latest
 npx skills list                    # what's installed, and from where
 ```
+
+`update` refreshes the packages already installed; a package new to the list arrives only when the
+installer runs again.
 
 **`--global` is not optional on `update`.** The skills were installed with `--global`, and a bare
 `npx skills update` only considers *project* skills — from a directory with none it prints
