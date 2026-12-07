@@ -88,10 +88,8 @@ Edit it here, open a pull request, and merge. Consumers pick it up on the next
 `npx skills update --global --yes` or the next container build — there is no sync step, because
 nothing is copied.
 
-The `check-skills` job in [`check.yml`](.github/workflows/check.yml) runs on every pull request. It
-fails when a skill's frontmatter breaks the [Agent Skills spec](https://agentskills.io/specification)
-(`npm run check-frontmatter` runs this locally), when the `skills` CLI leaves a skill out of its
-listing, or when `bash -n` or `shellcheck` rejects the installer.
+The `check-skills` job in [`check.yml`](.github/workflows/check.yml) checks each skill and the
+installer on every pull request; `npm run check-frontmatter` runs its frontmatter check locally.
 
 Skill bugs are filed as `enhancement` issues and flow through the same board as everything else.
 Edit skills with `/writing-for-agents`.
