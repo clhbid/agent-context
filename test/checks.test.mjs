@@ -46,6 +46,8 @@ describe("check-frontmatter", () => {
   test("names each file and the rule it breaks", () => {
     // Arrange
     addSkill("valid", "---\nname: valid\ndescription: Fine.\n---\n");
+    addSkill("crlf", "---\r\nname: crlf\r\ndescription: Fine.\r\n---\r\n");
+    addSkill("frontmatter-only", "---\nname: frontmatter-only\ndescription: Fine.\n---");
     addSkill("bad-yaml", "---\nname: bad-yaml: x\ndescription: Fine.\n---\n");
     addSkill("duplicate-key", "---\nname: duplicate-key\nname: duplicate-key\ndescription: Fine.\n---\n");
     addSkill("unclosed", "---\nname: unclosed\ndescription: Fine.\n----\n");
