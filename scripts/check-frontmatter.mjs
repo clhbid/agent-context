@@ -1,7 +1,7 @@
 // Checks each skills/*/SKILL.md frontmatter against the Agent Skills spec
 // (https://agentskills.io/specification), parsing it with `yaml`, the parser the `skills` CLI uses.
 // A name must match its folder, so names are unique without a separate check.
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { parseDocument } from "yaml";
 
 const folders = readdirSync("skills", { withFileTypes: true })
@@ -12,6 +12,11 @@ const failures = [];
 for (const folder of folders) {
   const file = `skills/${folder}/SKILL.md`;
   const fail = (rule) => failures.push(`${file}: ${rule}`);
+
+  if (!existsSync(file)) {
+    fail("missing");
+    continue;
+  }
 
   const frontmatter = readFileSync(file, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!frontmatter) {
@@ -27,8 +32,8 @@ for (const folder of folders) {
 
   const { name, description } = doc.toJS() ?? {};
 
-  if (typeof name !== "string" || name.trim() === "") {
-    fail("`name` must be a non-empty string");
+  if (typeof name !== "string") {
+    fail("`name` must be a string");
   } else {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) fail(`\`name\` "${name}" must be lowercase kebab-case`);
     if (name.length > 64) fail("`name` must be at most 64 characters");
