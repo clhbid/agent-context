@@ -56,6 +56,13 @@ describe("check-frontmatter", () => {
     addSkill("a".repeat(65), `---\nname: ${"a".repeat(65)}\ndescription: Fine.\n---\n`);
     addSkill("blank-description", '---\nname: blank-description\ndescription: " "\n---\n');
     addSkill("long-description", `---\nname: long-description\ndescription: ${"a".repeat(1025)}\n---\n`);
+    addSkill("no-description", "---\nname: no-description\n---\n");
+    addSkill("list-description", "---\nname: list-description\ndescription: [a]\n---\n");
+    addSkill("leading-text", "hello\n---\nname: leading-text\ndescription: Fine.\n---\n");
+    addSkill("bad--hyphen", "---\nname: bad--hyphen\ndescription: Fine.\n---\n");
+    addSkill("empty-name", '---\nname: ""\ndescription: Fine.\n---\n');
+    addSkill("empty-frontmatter", "---\n\n---\n");
+    writeFileSync(join(root, "skills", "README.md"), "Not a skill.\n");
 
     // Act
     const { status, stderr } = lint();
@@ -63,17 +70,25 @@ describe("check-frontmatter", () => {
     // Assert
     assert.equal(status, 1);
     assert.deepEqual(stderr.trim().split("\n").sort(), [
-      "skills/Upper/SKILL.md: `name` \"Upper\" must be lowercase kebab-case",
       `skills/${"a".repeat(65)}/SKILL.md: \`name\` must be at most 64 characters`,
+      "skills/Upper/SKILL.md: `name` \"Upper\" must be lowercase kebab-case",
+      "skills/bad--hyphen/SKILL.md: `name` \"bad--hyphen\" must be lowercase kebab-case",
       "skills/bad-yaml/SKILL.md: invalid YAML: Nested mappings are not allowed in compact mappings at line 1, column 7:",
       "skills/blank-description/SKILL.md: `description` must be a non-empty string",
       "skills/duplicate-key/SKILL.md: invalid YAML: Map keys must be unique at line 2, column 1:",
+      "skills/empty-frontmatter/SKILL.md: `description` must be a non-empty string",
+      "skills/empty-frontmatter/SKILL.md: `name` must be a string",
+      "skills/empty-name/SKILL.md: `name` \"\" must be lowercase kebab-case",
+      "skills/empty-name/SKILL.md: `name` \"\" must match its folder \"empty-name\"",
+      "skills/leading-text/SKILL.md: no frontmatter block",
+      "skills/list-description/SKILL.md: `description` must be a non-empty string",
       "skills/long-description/SKILL.md: `description` must be at most 1024 characters",
+      "skills/no-description/SKILL.md: `description` must be a non-empty string",
       "skills/no-name/SKILL.md: `name` must be a string",
       "skills/no-skill-md/SKILL.md: missing",
       "skills/unclosed/SKILL.md: no frontmatter block",
       "skills/unlike-folder/SKILL.md: `name` \"valid\" must match its folder \"unlike-folder\"",
-    ]);
+    ].sort());
   });
 
   test("fails when there are no skills", () => {
