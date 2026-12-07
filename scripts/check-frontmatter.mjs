@@ -7,7 +7,7 @@ import { parseDocument } from "yaml";
 const folders = readdirSync("skills", { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name);
-const failures = [];
+const failures = folders.length === 0 ? ["skills/: no skills found"] : [];
 
 for (const folder of folders) {
   const file = `skills/${folder}/SKILL.md`;
@@ -18,7 +18,7 @@ for (const folder of folders) {
     continue;
   }
 
-  const frontmatter = readFileSync(file, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const frontmatter = readFileSync(file, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/);
   if (!frontmatter) {
     fail("no frontmatter block");
     continue;

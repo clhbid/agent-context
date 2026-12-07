@@ -36,6 +36,10 @@ jobs:
         if: ${{ !cancelled() && steps.install.conclusion == 'success' }}
         run: ./scripts/check-listing.sh
 
+      - name: Test the checks
+        if: ${{ !cancelled() && steps.install.conclusion == 'success' }}
+        run: npm test
+
       - name: Check the installer script
         if: ${{ !cancelled() }}
         run: |

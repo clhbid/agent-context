@@ -89,7 +89,8 @@ Edit it here, open a pull request, and merge. Consumers pick it up on the next
 nothing is copied.
 
 The `check-skills` job in [`check.yml`](.github/workflows/check.yml) checks each skill and the
-installer on every pull request; `npm run check-frontmatter` runs its frontmatter check locally.
+installer on every pull request; `npm run check-frontmatter` runs its frontmatter check locally, and
+`npm test` tests the checks themselves.
 
 Skill bugs are filed as `enhancement` issues and flow through the same board as everything else.
 Edit skills with `/writing-for-agents`.

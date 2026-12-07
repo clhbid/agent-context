@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check-frontmatter": "node scripts/check-frontmatter.mjs"
+    "check-frontmatter": "node scripts/check-frontmatter.mjs",
+    "test": "node --test"
   },
   "devDependencies": {
     "skills": "1.10.1",
