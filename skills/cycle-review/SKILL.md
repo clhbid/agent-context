@@ -229,11 +229,12 @@ are the go-ahead.
 17. **Reconcile against the live board.** Every cycle section must agree with what the board
     actually says, item for item.
 18. **Publish.** When the project manager calls the notes final, export the doc as markdown and
-    run [`publish-notes.mjs`](publish-notes.mjs) on it. `discussion` mode prints the body and fails
-    unless GitHub renders each Issues cell as a list. Create the Discussion from it, or update it
-    if this cycle's notes already exist. `email` mode prints the email agenda: Decisions first, no
-    GitHub references, bare HTML. Draft it with the `sending-emails-with-outlook` skill, adding the
-    greeting, meeting link and sign-off. Once the final notes are published, ask the
+    run `node publish-notes.mjs discussion|email <export.md>` from this skill's folder. `discussion`
+    prints the body, checked against GitHub's rendering: create the Discussion from it, or merge
+    its changes into the live body if this cycle's notes already exist. `email` prints the agenda
+    as bare HTML with Decisions first and no GitHub references: draft it with the
+    `sending-emails-with-outlook` skill, adding the greeting, meeting link and sign-off. Once the
+    final notes are published, ask the
     project manager to delete the Claude Doc under Artifacts in Claude.
     **Branch A is re-runnable**: run it again whenever the board changes and it revises the same
     discussion. **Read the live body before every update**, and build on it: the project
