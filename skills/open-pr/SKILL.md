@@ -1,6 +1,6 @@
 ---
 name: open-pr
-description: "Open, push or update a GitHub pull request: base branch, title, closing reference, size check, ready or draft. Use when the user wants to open a PR, push changes to one, or update its description. Write the body with `pr`."
+description: "Open, push or update a GitHub pull request: base branch, title, closing reference, size check, ready or draft. Use when the user wants to open a PR, push changes to one, update its description, or mark one applied to production. Write the body with `pr`."
 ---
 
 # Open PR
@@ -8,6 +8,9 @@ description: "Open, push or update a GitHub pull request: base branch, title, cl
 Open or update a pull request. The `pr` skill writes the body; this skill does everything around it.
 
 ## Step 1: Find the pull request and its base
+
+**Recording a production apply?** Skip to Step 6c with the merged pull request's number, from the
+release, the apply run, or `gh pr list --repo <owner/repo> --state merged --search <issue_number>`.
 
 ```bash
 git fetch origin --prune
@@ -96,6 +99,30 @@ gh pr edit --body-file <body-file>
 
 Rewrite the body against the whole diff rather than appending to it. Update the title with
 `gh pr edit --title` if the issue's title has changed.
+
+## Step 6c: Record that it reached production
+
+Once a `terraform apply` or a release puts the change in production, edit the body in place, unlike
+6b's rewrite:
+
+```bash
+gh pr view <number> --repo <owner/repo> --json body --jq .body > <body-file>
+```
+
+Open it with a `## Status` section naming the release or apply, linked, and its date:
+
+```markdown
+## Status
+
+**Applied to production on <YYYY-MM-DD>** in [<release or run>](<url>).
+```
+
+Mark each task done that you have evidence for (the apply's output, a comment, the release), and
+leave the rest as written. Then:
+
+```bash
+gh pr edit <number> --repo <owner/repo> --body-file <body-file>
+```
 
 ## Step 7: Check the link
 
