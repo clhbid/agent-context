@@ -90,8 +90,8 @@ Copilot then works in the draft, pushing commits and ticking off its own task li
 
 ## Dispatching to a Claude Code subagent
 
-Handing work from a Claude Code session to a background subagent follows
-[`SUBAGENT.md`](SUBAGENT.md).
+Handing work or a review from a Claude Code session to a background subagent, and relaying what it
+reports, follows [`SUBAGENT.md`](SUBAGENT.md).
 
 ## Reviewing an agent's pull request
 

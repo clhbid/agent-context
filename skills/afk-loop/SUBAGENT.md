@@ -49,5 +49,6 @@ them, and stop your own stuck tasks with the tool that started them.
   than starting a new one.
 - When it reports back, re-review the result with a fresh, read-only `code-review` against the
   brief before the human accepts it.
-- Check a claim that work is untested, unshipped or broken against its **primary sources**, the pull
-  request's body and comments and the release or deploy log, and relay what they show.
+- Before relaying a subagent's claim that work is untested, unshipped or broken, check it against
+  the work's **primary sources** (the pull request's body and comments, and the release or deploy
+  log) and relay what they show, with links, or that they don't settle it.
