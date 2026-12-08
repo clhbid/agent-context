@@ -1,6 +1,6 @@
 ---
 name: open-pr
-description: "Open, push or update a GitHub pull request: base branch, title, closing reference, size check, ready or draft. Use when the user wants to open a PR, push changes to one, update its description, or mark it applied to production. Write the body with `pr`."
+description: "Open, push or update a GitHub pull request: base branch, title, closing reference, size check, ready or draft. Use when the user wants to open a PR, push changes to one, or update its description, or when its change reaches production. Write the body with `pr`."
 ---
 
 # Open PR
@@ -20,6 +20,8 @@ gh pr view --json number,url,baseRefName
 - **None exists:** the default branch (`main` or `development`), from
   `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name` — or the previous slice's
   branch when this one is stacked on it. Create it in Step 6a.
+- **Its change has reached production:** take its number and go straight to Step 6c; no other step
+  applies.
 
 ## Step 2: Fetch the issue
 
@@ -97,12 +99,19 @@ gh pr edit --body-file <body-file>
 Rewrite the body against the whole diff rather than appending to it. Update the title with
 `gh pr edit --title` if the issue's title has changed.
 
-**Once its change is applied to production**, by a `terraform apply` or the release that ships it,
-open the body with a status line naming that apply or release and its date, and mark the steps it
-carried out as done. A merged pull request still takes `gh pr edit --body-file`:
+## Step 6c: Record that it reached production
+
+When a `terraform apply` or a release puts the pull request's change in production, edit its body in
+place: open it with a status line linking the release, or the run that applied it, with the date,
+and tick each task the apply carried out (Merge Danger's before- and after-merge tasks, any
+still-to-do list). Leave the rest of the body as it stands.
 
 ```markdown
-**Applied to production:** [v2.14.0](<release-url>), 8 Dec 2026
+**Applied to production:** [v2.14.0](<release-or-run-url>), 8 Dec 2026
+```
+
+```bash
+gh pr edit <number> --body-file <body-file>   # works on a merged pull request
 ```
 
 ## Step 7: Check the link
