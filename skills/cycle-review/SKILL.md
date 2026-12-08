@@ -230,8 +230,8 @@ are the go-ahead.
     actually says, item for item.
 18. **Publish.** When the project manager calls the notes final, create the Discussion from the
     doc's text, or update it if this cycle's notes already exist, then draft the email agenda
-    with the `sending-emails-with-outlook` skill. Once the notes are published, ask the project
-    manager to delete the doc under Artifacts in Claude: the connector refuses to delete a whole doc.
+    with the `sending-emails-with-outlook` skill. Once the final notes are published, ask the
+    project manager to delete the Claude Doc under Artifacts in Claude.
     **Branch A is re-runnable**: run it again whenever the board changes and it revises the same
     discussion. **Read the live body before every update**, and build on it: the project
     manager edits the notes on GitHub too.
