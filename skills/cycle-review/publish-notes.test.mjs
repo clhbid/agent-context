@@ -48,6 +48,19 @@ test("the email body puts Decisions first and leaves out every GitHub reference"
   assert.equal(body, fixture("email.html"));
 });
 
+test("the discussion body unescapes only the Issues lists", () => {
+  // Act
+  const body = discussionBody("## Notes\n\nKeep \\<b> as text. | \\<ul>\\<li>x\\</li>\\</ul> |\n");
+
+  // Assert
+  assert.equal(body, "## Notes\n\nKeep \\<b> as text. | <ul><li>x</li></ul> |\n");
+});
+
+test("an export with no section is refused", () => {
+  // Act, Assert
+  assert.throws(() => discussionBody("# Title only\n"), /no ## section/);
+});
+
 test("the email body refuses a GitHub link outside an Issues cell or reference", () => {
   // Arrange
   const notes = "## ⚖️ Decisions\n\nSee [the board](https://github.com/orgs/acme/projects/1).\n";

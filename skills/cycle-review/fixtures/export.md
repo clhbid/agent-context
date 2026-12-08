@@ -33,5 +33,7 @@ Drafted for @Sam
 | Dark mode, never asked for. | |
 
 ## 📌 Next Actions
-
 *Filled in at the meeting.*
+
+- **SAM:** Remove the old web address.
+- **JORDAN:** Collect sale-day numbers.

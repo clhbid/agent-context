@@ -8,7 +8,11 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const sections = (notes) => notes.slice(notes.search(/^## /m)).trimEnd();
+function sections(notes) {
+  const start = notes.search(/^## /m);
+  if (start < 0) throw new Error("the export has no ## section");
+  return notes.slice(start).trimEnd();
+}
 
 const cells = (row) =>
   row
@@ -18,7 +22,8 @@ const cells = (row) =>
     .map((cell) => cell.trim());
 
 // The export escapes raw HTML, so each Issues list arrives as `\<ul>\<li>…`.
-export const discussionBody = (exported) => `${sections(exported).replaceAll("\\<", "<")}\n`;
+export const discussionBody = (exported) =>
+  `${sections(exported).replace(/\\<(\/?(ul|li)>)/g, "<$1")}\n`;
 
 export function checkRendering(body, html) {
   if (/&lt;(ul|li)/.test(html)) throw new Error("an Issues list renders as escaped text");
@@ -51,7 +56,7 @@ const PARKED = 0xe000;
 
 const inline = (text) =>
   escapeHtml(text)
-    .replace(/\\([\\`*_[\]()#|<>!-])/g, (_, char) =>
+    .replace(/\\([\\`*_[\]()#|&!-])/g, (_, char) =>
       String.fromCharCode(PARKED + char.charCodeAt(0)),
     )
     .replace(/\s*\((\[[^\]]+\]\(https:\/\/github\.com\/[^)]+\)(, )?)+\)/g, "")
@@ -65,14 +70,18 @@ function table(rows) {
   const [header, , ...body] = rows.map(cells);
   const kept = header.flatMap((name, i) => (name === "Issues" ? [] : [i]));
   const tr = (tag, row) =>
-    `<tr>${kept.map((i) => `<${tag}>${inline(row[i])}</${tag}>`).join("")}</tr>`;
+    `<tr>${kept.map((i) => `<${tag}>${inline(row[i] ?? "")}</${tag}>`).join("")}</tr>`;
   return `<table>${tr("th", header)}${body.map((row) => tr("td", row)).join("")}</table>`;
 }
 
 function block(text) {
-  const lines = text.split("\n");
-  if (lines[0].startsWith("|")) return table(lines);
-  if (lines[0].startsWith("#")) return `<h2>${inline(lines[0].replace(/^#+ /, ""))}</h2>`;
+  const [first, ...rest] = text.split("\n");
+  if (first.startsWith("#"))
+    return `<h2>${inline(first.replace(/^#+ /, ""))}</h2>${rest.length ? block(rest.join("\n")) : ""}`;
+  const lines = [first, ...rest];
+  if (first.startsWith("|")) return table(lines);
+  if (lines.every((line) => line.startsWith("- ")))
+    return `<ul>${lines.map((line) => `<li>${inline(line.slice(2))}</li>`).join("")}</ul>`;
   return lines.map((line) => `<p>${inline(line)}</p>`).join("");
 }
 
@@ -90,11 +99,13 @@ export function emailBody(exported) {
 
 function checkedDiscussionBody(exported) {
   const body = discussionBody(exported);
-  const html = execFileSync(
-    "gh",
-    ["api", "markdown", "-f", "mode=gfm", "-f", "context=clhbid/clhbid.com", "-f", `text=${body}`],
-    { encoding: "utf8" },
-  );
+  const gh = ["api", "markdown", "-f", "mode=gfm", "-f", "context=clhbid/clhbid.com"];
+  let html;
+  try {
+    html = execFileSync("gh", [...gh, "-f", `text=${body}`], { encoding: "utf8", stdio: "pipe" });
+  } catch (error) {
+    throw new Error(`gh api markdown failed: ${error.stderr || error.message}`);
+  }
   checkRendering(body, html);
   return body;
 }
@@ -102,7 +113,7 @@ function checkedDiscussionBody(exported) {
 const modes = { discussion: checkedDiscussionBody, email: emailBody };
 
 function main([mode, path]) {
-  if (!(modes[mode] && path))
+  if (!(Object.hasOwn(modes, mode) && path))
     throw new Error("usage: publish-notes.mjs discussion|email <export.md>");
   return modes[mode](readFileSync(path, "utf8"));
 }

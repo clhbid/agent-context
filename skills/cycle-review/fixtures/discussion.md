@@ -25,9 +25,11 @@
 
 | Backlog | Issues |
 | --- | --- |
-| Loyalty points, for orders over <$50>. | <ul><li>[shop#450](https://github.com/acme/shop/issues/450)</li></ul> |
+| Loyalty points, for orders over \<$50>. | <ul><li>[shop#450](https://github.com/acme/shop/issues/450)</li></ul> |
 | Dark mode, never asked for. | |
 
 ## 📌 Next Actions
-
 *Filled in at the meeting.*
+
+- **SAM:** Remove the old web address.
+- **JORDAN:** Collect sale-day numbers.
