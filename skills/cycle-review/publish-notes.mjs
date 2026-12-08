@@ -14,7 +14,7 @@ const cells = (row) =>
   row
     .trim()
     .replace(/^\||\|$/g, "")
-    .split("|")
+    .split(/(?<!\\)\|/)
     .map((cell) => cell.trim());
 
 // The export escapes raw HTML, so each Issues list arrives as `\<ul>\<li>…`.
@@ -23,34 +23,50 @@ export const discussionBody = (exported) => `${sections(exported).replaceAll("\\
 export function checkRendering(body, html) {
   if (/&lt;(ul|li)/.test(html)) throw new Error("an Issues list renders as escaped text");
 
-  const issuesCells = body
+  const written = body
     .split(/\n\s*\n/)
-    .map((block) => block.split("\n").filter((line) => line.startsWith("|")))
-    .filter((rows) => rows.length > 2 && cells(rows[0]).includes("Issues"))
-    .reduce((count, rows) => count + rows.length - 2, 0);
-  const lists = html.match(/<td[^>]*>\s*<ul[\s>]/g)?.length ?? 0;
-  if (lists !== issuesCells) throw new Error(`${lists} lists for ${issuesCells} Issues cells`);
+    .map((block) =>
+      block
+        .split("\n")
+        .filter((line) => line.startsWith("|"))
+        .map(cells),
+    )
+    .flatMap(([header = [], , ...rows]) => {
+      const issues = header.indexOf("Issues");
+      return issues < 0 ? [] : rows.filter((row) => row[issues]?.includes("<ul>"));
+    }).length;
+  const rendered = html.match(/<td[^>]*>\s*<ul[\s>]/g)?.length ?? 0;
+  if (rendered !== written) throw new Error(`${rendered} of ${written} Issues lists render`);
 }
 
 const escapeHtml = (text) =>
   text
     .replace(/&(?!#?\w+;)/g, "&amp;")
     .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+
+// A markdown escape such as `\*` is parked in the Private Use Area until the formatting is done.
+const PARKED = 0xe000;
 
 const inline = (text) =>
   escapeHtml(text)
+    .replace(/\\([\\`*_[\]()#|<>!-])/g, (_, char) =>
+      String.fromCharCode(PARKED + char.charCodeAt(0)),
+    )
     .replace(/\s*\((\[[^\]]+\]\(https:\/\/github\.com\/[^)]+\)(, )?)+\)/g, "")
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
-    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-    .replace(/\*(.+?)\*/g, "<i>$1</i>");
+    .replace(/\*\*(\S.*?\S|\S)\*\*/g, "<b>$1</b>")
+    .replace(/\*(\S.*?\S|\S)\*/g, "<i>$1</i>")
+    .replace(/\b_(\S.*?\S|\S)_\b/g, "<i>$1</i>")
+    .replace(/[\ue000-\ue0ff]/g, (char) => String.fromCharCode(char.charCodeAt(0) - PARKED));
 
 function table(rows) {
   const [header, , ...body] = rows.map(cells);
   const kept = header.flatMap((name, i) => (name === "Issues" ? [] : [i]));
-  const row = (tag, row) =>
+  const tr = (tag, row) =>
     `<tr>${kept.map((i) => `<${tag}>${inline(row[i])}</${tag}>`).join("")}</tr>`;
-  return `<table>${row("th", header)}${body.map((r) => row("td", r)).join("")}</table>`;
+  return `<table>${tr("th", header)}${body.map((row) => tr("td", row)).join("")}</table>`;
 }
 
 function block(text) {
@@ -62,22 +78,17 @@ function block(text) {
 
 export function emailBody(exported) {
   const parts = discussionBody(exported).split(/^(?=## )/m);
-  const decisions = parts.filter((part) => /^## \S+ Decisions\n/.test(part));
+  const decisions = parts.filter((part) => /^## .*\bDecisions\s*\n/.test(part));
   const html = [...decisions, ...parts.filter((part) => !decisions.includes(part))]
     .flatMap((part) => part.trim().split(/\n\s*\n/))
     .map(block)
     .join("");
   if (html.includes("github.com"))
     throw new Error("the email links to github.com, which the business can't open");
-  return html;
+  return `${html}\n`;
 }
 
-function main([mode, path]) {
-  const exported = readFileSync(path, "utf8");
-  if (mode === "email") return emailBody(exported);
-  if (mode !== "discussion")
-    throw new Error("usage: publish-notes.mjs discussion|email <export.md>");
-
+function checkedDiscussionBody(exported) {
   const body = discussionBody(exported);
   const html = execFileSync(
     "gh",
@@ -86,6 +97,14 @@ function main([mode, path]) {
   );
   checkRendering(body, html);
   return body;
+}
+
+const modes = { discussion: checkedDiscussionBody, email: emailBody };
+
+function main([mode, path]) {
+  if (!(modes[mode] && path))
+    throw new Error("usage: publish-notes.mjs discussion|email <export.md>");
+  return modes[mode](readFileSync(path, "utf8"));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

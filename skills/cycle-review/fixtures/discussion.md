@@ -13,19 +13,20 @@
 | --- | --- |
 | **Sat&nbsp;21&nbsp;Mar** | Sale: Spring sale |
 
-❓ Is anything missing?
+❓ Is anything missing? See the [sale list](https://example.com/sales?year=2026&month=3), _added after the agenda_, for 2 \* 3 days.
 
 ## ⚖️ Decisions
 
 | ID | Description | Recommendation |
 | --- | --- | --- |
-| ❓ D1 | **Pay for a hosted search service?** It costs about $400 a month & may not be needed. ([api#96](https://github.com/acme/api/issues/96), [shop#437](https://github.com/acme/shop/issues/437)) | Decide after this cycle, with real sale-day numbers. |
+| ❓ D1 | **Pay for a hosted search service?** It costs about $400 a month & may not be needed, by card \| cash. ([api#96](https://github.com/acme/api/issues/96), [shop#437](https://github.com/acme/shop/issues/437)) | Decide after this cycle, with real sale-day numbers. |
 
 ## 🔭 Cycle After & Backlog
 
 | Backlog | Issues |
 | --- | --- |
 | Loyalty points, for orders over <$50>. | <ul><li>[shop#450](https://github.com/acme/shop/issues/450)</li></ul> |
+| Dark mode, never asked for. | |
 
 ## 📌 Next Actions
 

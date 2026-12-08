@@ -13,7 +13,7 @@ test("the discussion body starts at the first section, with the Issues lists une
   assert.equal(body, fixture("discussion.md"));
 });
 
-test("the rendering check passes one list per Issues cell", () => {
+test("the rendering check passes one list per Issues list written, skipping an empty cell", () => {
   // Arrange
   const html =
     '<td><ul dir="auto"><li>a</li></ul></td><td><ul dir="auto"><li>b</li></ul></td><td><ul dir="auto"><li>c</li></ul></td>';
@@ -31,13 +31,13 @@ test("the rendering check fails on an Issues list rendered as text", () => {
   assert.throws(() => checkRendering(fixture("discussion.md"), html), /escaped/);
 });
 
-test("the rendering check fails when an Issues cell has no list", () => {
+test("the rendering check fails when an Issues list goes missing", () => {
   // Arrange
   const html =
     '<td><ul dir="auto"><li>a</li></ul></td><td><ul dir="auto"><li>b</li></ul></td><td>c</td>';
 
   // Act, Assert
-  assert.throws(() => checkRendering(fixture("discussion.md"), html), /2 lists for 3 Issues cells/);
+  assert.throws(() => checkRendering(fixture("discussion.md"), html), /2 of 3 Issues lists render/);
 });
 
 test("the email body puts Decisions first and leaves out every GitHub reference", () => {
