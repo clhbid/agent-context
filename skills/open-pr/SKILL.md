@@ -1,6 +1,6 @@
 ---
 name: open-pr
-description: "Open, push or update a GitHub pull request: base branch, title, closing reference, size check, ready or draft. Use when the user wants to open a PR, push changes to one, or update its description. Write the body with `pr`."
+description: "Open, push or update a GitHub pull request: base branch, title, closing reference, size check, ready or draft. Use when the user wants to open a PR, push changes to one, update its description, or mark it applied to production. Write the body with `pr`."
 ---
 
 # Open PR
@@ -96,6 +96,14 @@ gh pr edit --body-file <body-file>
 
 Rewrite the body against the whole diff rather than appending to it. Update the title with
 `gh pr edit --title` if the issue's title has changed.
+
+**Once its change is applied to production**, by a `terraform apply` or the release that ships it,
+open the body with a status line naming that apply or release and its date, and mark the steps it
+carried out as done. A merged pull request still takes `gh pr edit --body-file`:
+
+```markdown
+**Applied to production:** [v2.14.0](<release-url>), 8 Dec 2026
+```
 
 ## Step 7: Check the link
 
