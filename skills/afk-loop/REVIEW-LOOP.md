@@ -17,6 +17,7 @@ set -eo pipefail
 cd "$(git rev-parse --show-toplevel)"
 base=$(git merge-base <pr-base> <head>)
 dir=$(mktemp -d)
+trap 'rm -rf "$dir"' ERR
 git archive "$base" | tar -x -C "$dir"
 git -C "$dir" init -q
 git -C "$dir" config user.name r; git -C "$dir" config user.email r@r
@@ -47,7 +48,7 @@ The checkout's two commit IDs are what the reviewer gets. Remove `$dir` when the
 3. **Respond.** Record the findings in the log, then send them to the implementer, which answers
    every one: resolved, with evidence, or not, with the reason and next action.
 
-Report the round's verdict to the user.
+Report the round's verdict to the user, with each finding withdrawn and why.
 
 **Any change, including to the description, or an open blocking finding, starts another round**
 with a fresh reviewer and a fresh checkout. The loop ends when the reviewer is `SATISFIED` and every
@@ -59,9 +60,12 @@ finding is answered. Then tell the user how many rounds it took.
   closes one.
 - **Non-blocking** findings the implementer closes: fixed, declined or deferred. In round three it
   declines or defers them, so the final version has been read blind.
+- **A finding that conflicts with the brief** goes to the user.
+- **A settled finding** a later blind read raises again may mean the code needs a comment.
 - **Existing problems** outside the change are reported to the user, not fixed.
 - **A blocking finding open after round three** stops the work. Ask the reviewer whether the approach
   needs rethinking, and let the user decide.
+- **Feedback from a person** after the loop ends starts a new loop, with three more rounds.
 
 ## The pull request
 

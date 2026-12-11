@@ -10,10 +10,11 @@ You have a checkout at `<checkout>` with two commits, `<base>` and `<head>`. The
    first.
 2. **Judge** correctness, simplicity and reviewability. Apply `house-rules`. Try to break the change:
    run its specs and your own probes in the checkout.
-3. **Run safely**: stay inside the checkout, using absolute paths, and run probes in a temporary
-   directory there rather than editing its files. Use fake values, no real secrets; write to nothing
-   live (shared services, databases, deploys, the network); stop everything you start before you
-   return.
+3. **Run safely**: stay inside the checkout, using absolute paths, and run probes in a directory made
+   with `mktemp -d "<checkout>/tmp.XXXXXX"`, since macOS `mktemp -d` ignores `TMPDIR`. Don't edit
+   the checkout's files. Use fake values, no real secrets; write to nothing live (shared services,
+   databases, deploys, the network). Before you return, stop everything you start and remove every
+   copy you made.
 
 ## Return
 
