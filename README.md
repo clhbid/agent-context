@@ -41,7 +41,7 @@ scope prompt, which a container has no way to answer.
 | Skill | What it covers |
 | --- | --- |
 | `issue-tracker` | The delivery language, issues via `gh`, the `Status` field, the board query recipes, triage roles, cycles, epics, issue types, labels, the commit convention, and how to decompose work |
-| `afk-loop` | Which work to hand to Copilot versus Claude Code, what makes a complete agent brief, dispatching to Copilot or a Claude Code subagent, reviewing what comes back, and what to do when a run goes wrong |
+| `afk-loop` | Which work to hand to Copilot versus Claude Code, what makes a complete agent brief, dispatching to Copilot or a local subagent (reviewed in up to three rounds, each starting with a blind read of the diff), reviewing what comes back, and what to do when a run goes wrong |
 | `cycle-review` | The recurring cycle-review meeting: publishing the business-first notes as a GitHub Discussion and email agenda, and processing the returned decisions back into `Cycle` and `Status` |
 | `email-to-issue` | Run by typing `/email-to-issue`. Turns flagged Outlook threads into issues or comments through the Microsoft 365 connector. A `/morning` section such as "Flagged Outlook email not yet in GitHub" lists them, and its button starts the sweep |
 | `sending-emails-with-outlook` | Outlook email bodies through the Microsoft 365 connector: bare HTML, paragraph spacing for a new message or a reply, and changing a draft |
