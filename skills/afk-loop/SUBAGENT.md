@@ -9,6 +9,8 @@ A subagent can't always report mid-run or start subagents of its own, so the mai
 every subagent and relays between their runs. To continue one, it sends a follow-up message rather
 than starting a new one.
 
+**Models:** Sonnet implements, Opus reviews, unless the user says otherwise.
+
 ## Steps
 
 1. **Brief.** Write the brief to a file the subagent reads first, so it survives a restart. Done when
@@ -20,8 +22,8 @@ than starting a new one.
    - each change, with the spec that proves it and the mutation that should turn that spec red;
    - the steps it stops after to report.
 2. **Dispatch** the subagent in the background with a one-line prompt naming the brief. At the end
-   of each brief step it stops and reports: what it finished, any blocker, and any judgement call
-   the human might disagree with. The main session relays the report and sends the next step.
+   of each of those steps it stops and reports: what it finished, any blocker, and any judgement
+   call the human might disagree with. The main session relays the report and sends the next step.
 3. **Implement.** Make each change test-first. Done when every change is made, each new spec has
    gone red without its change, and the checks in the repo's `AGENTS.md` pass by exit code. Commit
    locally, draft the pull request description beside the brief, and keep a copy of finished files
@@ -34,9 +36,9 @@ than starting a new one.
    any pull requests stacked above it.
 6. **Close the loop.** The subagent replies to each review thread with the commit and the evidence
    (the spec, and the mutation that turned it red), then resolves it, leaving a thread open only
-   with its next step and owner. It updates the description with the `open-pr` update flow. Done
-   when the report back lists the commits, the checks, the loop's rounds and verdicts, the thread
-   state and anything left for the human.
+   with its next step and owner. It publishes the reviewed description with the `open-pr` update
+   flow. Done when the report back lists the commits, the checks, the loop's rounds and verdicts, the
+   thread state and anything left for the human.
 
 Leave no processes behind: give long commands a timeout, run builds without servers that outlive
 them, and stop your own stuck tasks with the tool that started them.

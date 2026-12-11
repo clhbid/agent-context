@@ -3,8 +3,6 @@
 Before a local subagent's change is pushed, the main session runs this loop, one round at a time, up
 to three.
 
-**Models:** Sonnet implements, Opus reviews, unless the user says otherwise.
-
 ## Setup
 
 Keep a **findings log** beside the brief, `findings.md`: one line per finding, `F<n>`, `blocking` or
@@ -21,9 +19,12 @@ base=$(git merge-base <pr-base> <head>)
 dir=$(mktemp -d)
 git archive "$base" | tar -x -C "$dir"
 git -C "$dir" init -q
-git -C "$dir" add -Af && git -C "$dir" -c user.name=r -c user.email=r@r commit -qm base
+git -C "$dir" config user.name r; git -C "$dir" config user.email r@r
+git -C "$dir" config commit.gpgsign false
+git -C "$dir" add -Af && git -C "$dir" commit -qm base
 git diff --binary "$base" <head> | git -C "$dir" apply
-git -C "$dir" add -Af && git -C "$dir" -c user.name=r -c user.email=r@r commit -qm change
+git -C "$dir" add -Af && git -C "$dir" commit -qm change
+echo "$dir"; git -C "$dir" log --format=%H
 ```
 
 `<pr-base>` is the pull request's base branch: `origin/main`, or the branch below in a stack.
@@ -48,8 +49,8 @@ The checkout's two commit IDs are what the reviewer gets. Remove `$dir` when the
 
 Report the round's verdict to the user.
 
-**Any change, including to the description, or a blocking finding the implementer disputes, starts
-another round** with a fresh reviewer and a fresh checkout. The loop ends when the reviewer is `SATISFIED` and every
+**Any change, including to the description, or an open blocking finding, starts another round**
+with a fresh reviewer and a fresh checkout. The loop ends when the reviewer is `SATISFIED` and every
 finding is answered. Then tell the user how many rounds it took.
 
 ## Findings
