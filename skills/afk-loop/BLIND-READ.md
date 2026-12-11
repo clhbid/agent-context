@@ -10,8 +10,10 @@ You have a checkout at `<checkout>` with two commits, `<base>` and `<head>`. The
    first.
 2. **Judge** correctness, simplicity and reviewability. Apply `house-rules`. Try to break the change:
    run its specs and your own probes in the checkout.
-3. **Run safely**: fake values only, no real secrets; write to nothing live (shared services,
-   databases, deploys, the network); stop everything you start before you return.
+3. **Run safely**: stay inside the checkout, using absolute paths, and run probes in a temporary
+   directory there rather than editing its files. Use fake values, no real secrets; write to nothing
+   live (shared services, databases, deploys, the network); stop everything you start before you
+   return.
 
 ## Return
 
@@ -21,5 +23,3 @@ You have a checkout at `<checkout>` with two commits, `<base>` and `<head>`. The
   its output, or `file:line`. Blocking is a demonstrated fault, an unmet inferred criterion or a
   broken house rule.
 - **Existing problems** outside the change, listed apart: report them, don't count them.
-
-Stay available for a follow-up message.
