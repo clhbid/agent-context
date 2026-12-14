@@ -6,8 +6,8 @@ You have a checkout at `<checkout>` with two commits, `<base>` and `<head>`. The
 `git diff <base> <head>`. Number your findings from `F<n>`.
 
 1. **Read the whole diff**, then the code around it: callers, callees, specs and config it touches.
-   The checkout has no other history. If you learn what the change is for from anywhere else, say so
-   first.
+   The checkout has no other history. If you learn what the change is for from anywhere else, such
+   as your session's context, say so first; it isn't a finding.
 2. **Judge** correctness, simplicity and reviewability. Apply `house-rules`. Try to break the change:
    run its specs and your own probes in the checkout.
 3. **Run safely**: stay inside the checkout, using absolute paths, and run probes in a directory made

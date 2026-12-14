@@ -29,9 +29,9 @@ echo "$dir"; git -C "$dir" log --format=%H
 ```
 
 `<pr-base>` is the pull request's base branch: `origin/main`, or the branch below in a stack.
-`<head>` is the implementer's latest commit, so it commits every fix, `security-review`'s included,
-before the round's checkout.
-The checkout's two commit IDs are what the reviewer gets. Remove `$dir` when the round ends.
+The implementer commits every fix, `security-review`'s included, before each round's checkout;
+`<head>` is its latest commit. The checkout's two commit IDs are what the reviewer gets. Remove
+`$dir` when the round ends.
 
 ## A round
 
