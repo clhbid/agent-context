@@ -29,6 +29,8 @@ echo "$dir"; git -C "$dir" log --format=%H
 ```
 
 `<pr-base>` is the pull request's base branch: `origin/main`, or the branch below in a stack.
+`<head>` is the implementer's latest commit, so it commits every fix, `security-review`'s included,
+before the round's checkout.
 The checkout's two commit IDs are what the reviewer gets. Remove `$dir` when the round ends.
 
 ## A round
@@ -63,8 +65,8 @@ finding is answered. Then tell the user how many rounds it took.
 - **A finding that conflicts with the brief** goes to the user.
 - **A settled finding** a later blind read raises again may mean the code needs a comment.
 - **Existing problems** outside the change are reported to the user, not fixed.
-- **A blocking finding open after round three** stops the work. Ask the reviewer whether the approach
-  needs rethinking, and let the user decide.
+- **A blocking finding open after round three, or a change that would need a fourth round,** stops
+  the work. Ask the reviewer whether the approach needs rethinking, and let the user decide.
 - **Feedback from a person** after the loop ends starts a new loop, with three more rounds.
 
 ## The pull request
