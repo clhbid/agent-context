@@ -131,5 +131,19 @@ push to the branch and reply in threads, and nothing else.
   failure showed the work isn't agent-suitable after all: set `Ready for Human`, or
   `Waiting on input` when it isn't specified well enough to hand over again. Unassign it still on
   `Ready for Agent` and the next dispatch walks into the same failure.
+- **Read the transcript of a run that ended without commits** before deciding what went wrong. An
+  empty pull request can hide finished work that was never pushed. List the sessions with their
+  state and pull request number, since `gh agent-task list` shows only the latest per pull request,
+  then read the one that failed:
+
+  ```sh
+  # Undocumented endpoint, so it may change. Raise page_number for older sessions
+  curl -s "https://api.business.githubcopilot.com/agents/sessions?page_size=50&page_number=1" \
+    -H "Authorization: Bearer $(gh auth token)" -H "Copilot-Integration-Id: copilot-4-cli" |
+    jq -r '.sessions[] | [.id, .state, .created_at, .resource_number] | @tsv'
+
+  gh agent-task view <session-id> -R <owner>/<repo> --log
+  ```
+
 - **Suspect the brief before the agent.** A run that goes wrong usually traces back to a brief that
   left something open, and fixing the brief is what stops it recurring.
