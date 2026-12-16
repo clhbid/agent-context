@@ -100,6 +100,8 @@ gh pr edit --body-file <body-file>
 Rewrite the body against the whole diff rather than appending to it. Update the title with
 `gh pr edit --title` if the issue's title has changed.
 
+**In a Copilot session**, load `copilot-session` before editing the body.
+
 ## Step 6c: Record that it reached production
 
 Once a `terraform apply` or a release puts the change in production, edit the body in place, unlike
