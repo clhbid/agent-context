@@ -42,5 +42,4 @@ smell baseline.
 - **Collect lessons before adding rules.** When a code review or triage turns up a lesson that might
   become a house rule, suggest running `/retro`, and comment what it finds on
   [AC#128](https://github.com/clhbid/agent-context/issues/128) with the finding that prompted it,
-  rather than editing this skill. A rule is added once the collected evidence shows the problem
-  recurs.
+  rather than editing this skill. A rule is added once the problem has happened three times.
