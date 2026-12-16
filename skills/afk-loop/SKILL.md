@@ -1,6 +1,6 @@
 ---
 name: afk-loop
-description: How the team runs AFK agents — which work to hand to Copilot versus Claude Code, what makes a complete agent brief, how to review the pull request that comes back, and what to do when a run goes wrong.
+description: How the team runs AFK agents — which work to hand to Copilot versus Claude Code, what makes a complete agent brief, dispatching to Copilot or a Claude Code subagent, how to review the pull request that comes back, and what to do when a run goes wrong.
 ---
 
 # The AFK loop
@@ -50,8 +50,7 @@ A brief is complete when it has all of:
 
 The full reference, with worked good and bad examples, is
 [`AGENT-BRIEF.md`](https://github.com/mattpocock/skills/blob/main/skills/engineering/triage/AGENT-BRIEF.md)
-in Matt's `triage` skill. It ships with the skills rather than this repo, so it is absent from a
-Copilot container — which is why the checklist above is inlined, and why that link points at
+in Matt's `triage` skill. It ships with Matt's skills rather than this repo, so the link points at
 GitHub rather than a local path.
 
 It is written in label vocabulary (`ready-for-agent`), which we no longer use. Read that as
@@ -88,6 +87,11 @@ To dispatch:
    assign it again.
 
 Copilot then works in the draft, pushing commits and ticking off its own task list as it goes.
+
+## Dispatching to a Claude Code subagent
+
+Handing work from a Claude Code session to a background subagent follows
+[`SUBAGENT.md`](SUBAGENT.md).
 
 ## Reviewing an agent's pull request
 
@@ -128,5 +132,19 @@ Copilot can also push to the branch and reply in threads.
   failure showed the work isn't agent-suitable after all: set `Ready for Human`, or
   `Waiting on input` when it isn't specified well enough to hand over again. Unassign it still on
   `Ready for Agent` and the next dispatch walks into the same failure.
+- **Read the transcript of a run that ended without commits** before deciding what went wrong. An
+  empty pull request can hide finished work that was never pushed. List the sessions with their
+  state and pull request number, since `gh agent-task list` shows only the latest per pull request,
+  then read the one that failed:
+
+  ```sh
+  # Undocumented endpoint, so it may change. Raise page_number for older sessions
+  curl -s "https://api.business.githubcopilot.com/agents/sessions?page_size=50&page_number=1" \
+    -H "Authorization: Bearer $(gh auth token)" -H "Copilot-Integration-Id: copilot-4-cli" |
+    jq -r '.sessions[] | [.id, .state, .created_at, .resource_number] | @tsv'
+
+  gh agent-task view <session-id> -R <owner>/<repo> --log
+  ```
+
 - **Suspect the brief before the agent.** A run that goes wrong usually traces back to a brief that
   left something open, and fixing the brief is what stops it recurring.
