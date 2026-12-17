@@ -1,0 +1,47 @@
+# check-skills is the status check main requires, so it runs on every change and keeps its name.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check-skills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      DO_NOT_TRACK: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install dependencies
+        id: install
+        run: npm ci
+
+      # Each check below runs even when an earlier one fails, so one run reports every failure.
+      - name: Check skill frontmatter
+        run: npm run check-frontmatter
+
+      - name: Check the skills CLI lists every skill
+        if: ${{ !cancelled() && steps.install.conclusion == 'success' }}
+        run: ./scripts/check-listing.sh
+
+      - name: Test the checks
+        if: ${{ !cancelled() && steps.install.conclusion == 'success' }}
+        run: npm test
+
+      - name: Check the installer script
+        if: ${{ !cancelled() }}
+        run: |
+          bash -n scripts/install-agent-skills.sh
+          shellcheck scripts/install-agent-skills.sh
