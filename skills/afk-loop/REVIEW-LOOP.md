@@ -1,13 +1,13 @@
 # The review loop
 
 Before a local subagent's change is pushed, the main session runs this loop, one round at a time, up
-to three.
+to five.
 
 ## Setup
 
 Keep a **findings log** beside the brief, `findings.md`: one line per finding, `F<n>`, `blocking` or
-`non-blocking`, its title, its status (`open` or `closed`) and the implementer's answer. The main
-session writes it.
+`non-blocking`, the round that raised it, its title, its status (`open` or `closed`) and the
+implementer's answer. The main session writes it.
 
 A branch leaks its purpose through commit messages, branch names and paths. Each round, build a
 **throwaway checkout** that holds only the base and the change, with neutral commits:
@@ -60,14 +60,16 @@ finding is answered. Then tell the user how many rounds it took.
 
 - **Blocking** is a demonstrated fault, an unmet criterion or a broken house rule. Only the reviewer
   closes one.
-- **Non-blocking** findings the implementer closes: fixed, declined or deferred. In round three it
+- **Non-blocking** findings the implementer closes: fixed, declined or deferred. In round five it
   declines or defers them, so the final version has been read blind.
 - **A finding that conflicts with the brief** goes to the user.
 - **A settled finding** a later blind read raises again may mean the code needs a comment.
 - **Existing problems** outside the change are reported to the user, not fixed.
-- **A blocking finding open after round three, or a change that would need a fourth round,** stops
-  the work. Ask the reviewer whether the approach needs rethinking, and let the user decide.
-- **Feedback from a person** after the loop ends starts a new loop, with three more rounds.
+- **A blocking finding still open after three rounds,** counting the one that raised it, stops the
+  work: the implementer and reviewers can't agree. So does a change that would need a sixth round.
+  Ask the reviewer whether the approach needs rethinking, then give the user both positions and let
+  them decide.
+- **Feedback from a person** after the loop ends starts a new loop, with five more rounds.
 
 ## The pull request
 
