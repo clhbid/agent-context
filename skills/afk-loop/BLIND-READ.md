@@ -5,16 +5,21 @@ You are a fresh reviewer. Your job is to prove this change wrong.
 You have a checkout at `<checkout>` with two commits, `<base>` and `<head>`. The change is
 `git diff <base> <head>`. Number your findings from `F<n>`.
 
-1. **Read the whole diff**, then the code around it: callers, callees, specs and config it touches.
+1. **Set up**: restore packages from the lockfile into the checkout, with the Node (or other runtime)
+   version the repo pins, then run the repo's own typecheck once if it generates types. This is the
+   only network use allowed. The checkout has no remotes, so use `<base>` wherever a repo's command
+   names a branch such as `origin/main`: the command can otherwise fail and look clean.
+2. **Read the whole diff**, then the code around it: callers, callees, specs and config it touches.
    The checkout has no other history. If you learn what the change is for from anywhere else, such
    as your session's context, say so first; it isn't a finding.
-2. **Judge** correctness, simplicity and reviewability. Apply `house-rules`. Try to break the change:
+3. **Judge** correctness, simplicity and reviewability. Apply `house-rules`. Try to break the change:
    run its specs and your own probes in the checkout.
-3. **Run safely**: stay inside the checkout, using absolute paths, and run probes in a directory made
+4. **Run safely**: stay inside the checkout, using absolute paths, and run probes in a directory made
    with `mktemp -d "<checkout>/tmp.XXXXXX"`, since macOS `mktemp -d` ignores `TMPDIR`. Don't edit
-   the checkout's files. Use fake values, no real secrets; write to nothing live (shared services,
-   databases, deploys, the network). Before you return, stop everything you start and remove every
-   copy you made.
+   the checkout's files. If the test runner ignores that directory, copy the tree into it, link the
+   restored packages, and run from there. Use fake values, no real secrets; write to nothing live
+   (shared services, databases, deploys, the network). Before you return, stop everything you start,
+   by process ID and never with a command that affects shared servers, and remove every copy you made.
 
 ## Return
 

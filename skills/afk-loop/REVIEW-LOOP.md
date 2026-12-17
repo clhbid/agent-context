@@ -54,7 +54,8 @@ Report the round's verdict to the user, with each finding withdrawn and why.
 
 **Any change, including to the description, or an open blocking finding, starts another round**
 with a fresh reviewer and a fresh checkout. The loop ends when the reviewer is `SATISFIED` and every
-finding is answered. Then tell the user how many rounds it took.
+finding is answered. Adding a deferred finding to the description doesn't start a round. Then tell
+the user how many rounds it took.
 
 ## Findings
 
@@ -64,6 +65,7 @@ finding is answered. Then tell the user how many rounds it took.
   declines or defers them, so the final version has been read blind.
 - **A finding that conflicts with the brief** goes to the user.
 - **A settled finding** a later blind read raises again may mean the code needs a comment.
+- **A repeated finding** keeps its first number and round.
 - **Existing problems** outside the change are reported to the user, not fixed.
 - **A blocking finding still open after three rounds,** counting the one that raised it, stops the
   work: the implementer and reviewers can't agree. So does a change that would need a sixth round.

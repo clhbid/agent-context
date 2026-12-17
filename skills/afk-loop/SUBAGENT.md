@@ -26,8 +26,9 @@ than starting a new one.
    call the human might disagree with. The main session relays the report and sends the next step.
 3. **Implement.** Make each change test-first. Done when every change is made, each new spec has
    gone red without its change, and the checks in the repo's `AGENTS.md` pass by exit code. Commit
-   locally, draft the pull request description beside the brief, and keep a copy of finished files
-   outside the checkout until they're pushed.
+   locally, never bypassing signing or hooks (stop and report instead). Draft the pull request
+   description beside the brief, and keep a copy of finished files outside the checkout until
+   they're pushed.
 4. **Review.** Run [`REVIEW-LOOP.md`](REVIEW-LOOP.md) on every change to a repo. It replaces other
    reviews, including a final `code-review` by the main session. When the change touches sign-in,
    permissions, input handling or what a response reveals, run `security-review` first, so the loop
