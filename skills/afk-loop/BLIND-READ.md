@@ -16,10 +16,12 @@ You have a checkout at `<checkout>` with two commits, `<base>` and `<head>`. The
    run its specs and your own probes in the checkout.
 4. **Run safely**: stay inside the checkout, using absolute paths, and run probes in a directory made
    with `mktemp -d "<checkout>/tmp.XXXXXX"`, since macOS `mktemp -d` ignores `TMPDIR`. Don't edit
-   the checkout's files. If the test runner ignores that directory, copy the tree into it, link the
-   restored packages, and run from there. Use fake values, no real secrets; write to nothing live
-   (shared services, databases, deploys, the network). Before you return, stop everything you start,
-   by process ID and never with a command that affects shared servers, and remove every copy you made.
+   the checkout's files. If the test runner ignores that directory, copy the checkout into it, leaving
+   out `.git`, the restored packages and every `tmp.*` directory, then link the packages and run from
+   there. Run the repo's own checks in the checkout itself, with no probe copy present. Use fake
+   values, no real secrets; write to nothing live (shared services, databases, deploys, the network).
+   Before you return, stop everything you start, by process ID and never with a command that affects
+   shared servers, and remove every copy you made.
 
 ## Return
 
