@@ -25,6 +25,9 @@ smell baseline.
     after in the pull request. Changes that only improve measurement need no baseline.
 - **Test our code, not the dependency.** Test the behaviour our code adds, and take the package as
   given: import its values rather than copying its tables, and leave its behaviour to its own tests.
+- **Stories are the reference, not test subjects.** Don't write specs of Storybook stories: building
+  the Storybook in CI is the check. When stories need testing, use Storybook's own tooling, its
+  Vitest addon or visual tests.
 - **Single source of truth.** Take each value from where it is defined: the Tailwind scale
   (`max-w-7xl`, not `max-w-[1468px]`), a shared constant, or the package's own types. Reuse
   existing helpers before adding one.
