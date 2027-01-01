@@ -92,7 +92,7 @@ Copilot then works in the draft, pushing commits and ticking off its own task li
 
 Handing work from a Claude Code or OpenCode session to a background subagent follows
 [`SUBAGENT.md`](SUBAGENT.md). It reviews every change in a [review loop](REVIEW-LOOP.md) before the
-push.
+push, and publishes slices that depend on each other as one stack with `gh stack`.
 
 ## Reviewing an agent's pull request
 
