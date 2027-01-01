@@ -47,14 +47,14 @@ them, and stop your own stuck tasks with the tool that started them.
 
 ## Stacked slices
 
-When slices depend on each other, stack their pull requests (**Decomposing work** in
-`issue-tracker`) with GitHub's `gh stack` extension. Each pull request stays small and quick to
-review, and the top of the stack shows the maintainer the whole change.
+When slices depend on each other, stack their pull requests with GitHub's `gh stack` extension.
+Each pull request stays small and quick to review, and the top of the stack shows the maintainer
+the whole change.
 
 - **Install** it when `gh stack --help` fails, as after a container rebuild:
   `gh extension install github/gh-stack`. Upgrade it with `gh extension upgrade stack`.
-- **The implementer builds the stack locally** and never pushes. One branch per slice, named
-  `<issue>-<k>-<slug>`, with `k` counting up from the bottom: `gh stack init <branch>` starts the
+- **The implementer builds the stack locally** and never pushes. Each slice gets a branch, named
+  and closed as in **Decomposing work** in `issue-tracker`: `gh stack init <branch>` starts the
   stack on the default branch, `gh stack add <branch>` puts the next slice on top, and
   `gh stack view` shows the order. After a fix to a lower branch, `gh stack rebase --upstack`
   carries it up the branches above.
