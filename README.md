@@ -46,6 +46,7 @@ scope prompt, which a container has no way to answer.
 | `email-to-issue` | Run by typing `/email-to-issue`. Turns flagged Outlook threads into issues or comments through the Microsoft 365 connector. A `/morning` section such as "Flagged Outlook email not yet in GitHub" lists them, and its button starts the sweep |
 | `copilot-session` | What `COPILOT_PROJECT_TOKEN` is, and how Copilot sessions in every clhbid repo use it for board commands and pull request descriptions |
 | `sending-emails-with-outlook` | Outlook email bodies through the Microsoft 365 connector: bare HTML, paragraph spacing for a new message or a reply, and changing a draft |
+| `grilling-rounds` | How to ask each round of Matt Pocock's `grilling`, `grill-me` and `grill-with-docs`: with the agent's built-in question tool, recommended answer first, falling back to `grilling`'s Markdown format where there is none |
 | `open-pr` | Opening, pushing and updating a pull request: base branch, title, closing reference, size check, ready or draft. Upstream `pr` writes the body |
 | `review-walkthrough` | Run by typing `/review-walkthrough <PR>`. Mentors a reviewer through a pull request step by step, teaching the code as it goes, and posts the agreed findings as one GitHub review in their name |
 | `house-rules` | The rules every agent loads before changing code or writing issues and business documents: prototype, test-first, simple, then measured optimisation; testing, single source of truth, glossary terms and spec style, deferring to `writing-lean` |
