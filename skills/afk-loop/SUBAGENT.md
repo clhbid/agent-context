@@ -65,6 +65,10 @@ the whole change.
   requests review on each. Step 6 sets each title and description from its draft.
 - **After a published fix**, `gh stack sync` rebases the branches above onto it and pushes them
   all; `gh stack push` pushes without rebasing.
+- **Merge the whole stack at once** when it is approved: `gh stack merge <top-pr> --yes --squash`
+  merges every pull request up to and including that one, in one go. Merging them one at a time
+  costs a rebase and a CI run per branch, and `gh stack sync` fails once a branch below has been
+  squash-merged, leaving a manual `git rebase --onto`. `gh pr merge` refuses a stacked pull request.
 - **`gh stack` refuses to rebase with an untracked file in the worktree**, even one the change never
   touches. Keep the brief and drafts outside the checkout, or list them in `.git/info/exclude`.
 
